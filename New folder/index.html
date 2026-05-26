@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة الفرح الرسمية - كنيسة الملاك ميخائيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-white: #ffffff;
+            --cream-bg: #f7f5f0;
+            --gold: #c5a880;
+            --gold-dark: #b3956b;
+            --text-dark: #4a3e3d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #1a110b;
+            color: var(--text-dark);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* ----- شاشة واجهة الظرف ----- */
+        .envelope-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(rgba(26, 17, 11, 0.45), rgba(26, 17, 11, 0.45)), 
+                        url('church-bg.jpg') no-repeat center center/cover;
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: all 1s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 360px;
+            height: 480px;
+            background-color: var(--cream-bg);
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid rgba(197, 168, 128, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .envelope-box:hover {
+            transform: scale(1.02);
+        }
+
+        .gold-pattern {
+            position: absolute;
+            bottom: 0; width: 100%; height: 60%;
+            background: 
+                linear-gradient(90deg, transparent 50%, var(--cream-bg) 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(197, 168, 128, 0.15) 10px, rgba(197, 168, 128, 0.15) 11px);
+            opacity: 0.6;
+            border-top: 2px dashed var(--gold);
+        }
+
+        .badge-number {
+            background-color: var(--gold);
+            color: white;
+            padding: 4px 15px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 30px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .flap-top {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-top: 160px solid rgba(240, 236, 228, 0.95);
+            z-index: 2;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 135px; left: 50%;
+            transform: translateX(-50%);
+            width: 65px; height: 65px;
+            background: radial-gradient(#dfc59f, #b3956b);
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #5c4a37;
+            font-size: 1.8rem;
+            transition: all 0.5s ease;
+        }
+
+        .click-trigger {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #7c6243;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+            animation: bounceText 1.8s infinite;
+        }
+
+        @keyframes bounceText {
+            0%, 100% { transform: translateY(0); opacity: 0.9; }
+            50% { transform: translateY(-8px); opacity: 1; color: var(--gold-dark); }
+        }
+
+        .envelope-container.open-gate {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        /* ----- الخلفية والموقع الداخلي ----- */
+        .main-website {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease 0.4s;
+            background: linear-gradient(rgba(255,255,255,0.92), rgba(247, 245, 240, 0.95)),
+                        url('./دعوا.png') no-repeat center center/cover;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .main-website.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .petal-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px 0 15px 15px;
+            animation: floatPetal 10s linear infinite;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero-title {
+            padding: 50px 20px 10px;
+            color: var(--gold-dark);
+            font-size: 2.4rem;
+            margin: 0;
+        }
+
+        .couple-frame {
+            margin: 25px auto;
+            width: 290px;
+            height: 390px;
+            border: 12px solid var(--primary-white);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .couple-frame::after {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid var(--gold);
+        }
+
+        .couple-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .details-box {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .verse {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #5c4a37;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .card-info {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .card-info h3 { margin: 0 0 10px; color: #4671b5; font-size: 1.4rem; }
+        .card-info p { margin: 5px 0; font-size: 1.15rem; }
+
+        .btn-location {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            padding: 14px 40px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(197, 168, 128, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-location:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(197, 168, 128, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container" id="gateContainer">
+        <div class="envelope-box" onclick="triggerOpen()">
+            <div class="flap-top" id="topFlap"></div>
+            <div class="badge-number">الدعوة الرسمية رقم #001</div>
+            <div class="wax-seal" id="seal">✝</div>
+            <div class="gold-pattern"></div>
+            <div class="click-trigger">اضغط لفتح الدعوة ✨</div>
+        </div>
+    </div>
+
+    <div class="main-website" id="mainWeb">
+        <div class="petal-container" id="petalContainer"></div>
+
+        <h1 class="hero-title">فرحتنا ما تكملش غير بيكم</h1>
+        <p style="font-size: 1.2rem; color: #555;">ببركة رب المجد، نتشرف بدعوتكم لحضور إكليلنا المبارك</p>
+
+        <div class="couple-frame">
+            <img src="./Gemini_Generated_Image_j1l8f7j1l8f7j1l8.png" alt="العروسين">
+        </div>
+
+        <div class="details-box">
+            <p class="verse">
+                "مَا جَمَعَهُ اللهُ لاَ يُفَرِّقُهُ إِنْسَانٌ"
+            </p>
+
+            <div class="card-info">
+                <h3>📅 الموعد والتاريخ</h3>
+                <p>يوم الخميس، 28 مايو 2026</p>
+                <p>الساعة 7:00 مساءً</p>
+            </div>
+
+            <div class="card-info">
+                <h3>⛪ مكان الإكليل</h3>
+                <p>كنيسة الملاك ميخائيل</p>
+                <p>العنوان: شارع طنطا، حي السلام</p>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=كنيسة+الملاك+ميخائيل+شارع+طنطا+حي+السلام" target="_blank" class="btn-location">📍 موقع الكنيسة على الخريطة</a>
+        </div>
+    </div>
+
+    <script>
+        function triggerOpen() {
+            const flap = document.getElementById('topFlap');
+            const seal = document.getElementById('seal');
+            const gate = document.getElementById('gateContainer');
+            const web = document.getElementById('mainWeb');
+
+            flap.style.transform = 'rotateX(180deg)';
+            flap.style.zIndex = '0';
+            seal.style.opacity = '0';
+            seal.style.transform = 'translateX(-50%) scale(0)';
+
+            setTimeout(() => {
+                gate.classList.add('open-gate');
+                web.classList.add('active');
+                createPetals(); 
+            }, 700);
+        }
+
+        function createPetals() {
+            const container = document.getElementById('petalContainer');
+            const petalCount = 35;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.width = Math.random() * 15 + 10 + 'px';
+                petal.style.height = Math.random() * 15 + 10 + 'px';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                petal.style.animationDuration = Math.random() * 6 + 8 + 's';
+                
+                container.appendChild(petal);
+            }
+        }
+    </script>
+</body>
+</html>
